@@ -1,0 +1,143 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+#include "../model/item_model.cpp"
+#include "../view/item_view.cpp"
+
+class ItemController{
+private:
+    void ask_input(string* variable, string question, bool* cancelFlag){
+        // get_item_detail() helper function
+        string input;
+        cout << question << "\nYou: ";
+        getline(cin >> ws, input);
+
+        // CHECKS FOR CANCELLATION
+        if(input=="q"){
+            *cancelFlag = true;
+        }
+        else{
+            *variable = input;
+        }
+    }
+
+public:
+    ItemView view;
+    ItemModel model;
+    Table table;
+
+    ItemController(ItemView param1, ItemModel param2){
+        view = param1;
+        model = param2;
+        table = Table();
+    }
+
+    void get_item_detail(){
+        Item new_item;
+
+        bool cancelFlag = false;    
+        for(int i=0; i<6; i++){
+            cout << endl;
+            switch(i){
+                case 0:
+                    ask_input(&new_item.item_name ,"What is the name of the item?", &cancelFlag);
+                    break;
+                case 1:
+                    ask_input(&new_item.item_description ,"Description of the item?", &cancelFlag);
+                    break;
+                case 2:
+                    // REVISION RECO: Provide user category data from recorded data
+                    ask_input(&new_item.item_category ,"Category of the item?", &cancelFlag);
+                    break;
+                case 3:
+                    ask_input(&new_item.place_found ,"Place where the item was found?", &cancelFlag);
+                    break;
+                case 4:
+                    // REVISION RECO: Ask the user in sequence Year->Month->Day, to get more predictable input value
+                    ask_input(&new_item.date_found ,"Date when the item was found?", &cancelFlag);
+                    break;
+                case 5:
+                    // Provides the user with predefined choices for time
+                    cout << "Type the number of your selected time from the following:" << endl;
+                    cout << "1.Morning\n2.Noon\n3.Afternoon\n4.Evening" << endl;
+
+                    char user;
+                    cout << "\nTime when the item was found?" << endl;
+                    cout << "You: ";
+                    cin >> user;
+
+                    string* time_found = &new_item.time_found;
+                    switch(user){
+                        case '1':
+                            *time_found = "Morning";
+                            break;
+                        case '2':
+                            *time_found = "Noon";
+                            break;
+                        case '3':
+                            *time_found = "Afternoon";
+                            break;
+                        case '4':
+                            *time_found = "Evening";
+                            break;
+                        default:
+                            cout << user;
+                            cout << "None matches your input, terminating addition of item." << endl;
+                            cancelFlag = true;
+                            break;
+                    };
+                    break;
+            }
+            
+
+            if(cancelFlag){
+                return;
+            }
+        }
+        view.print_item_detail(new_item);   // 
+
+        // ADD THIS NEW ITEM TO THE ITEM MODEL
+        model.add_new_item(new_item);
+    }
+
+    void run(){
+        while(true){
+            model.fetch_column_data(&table);
+            view.main(table);
+
+            // GET USER INPUT
+            char user;
+            cout << "\nChoose a number (1-5): ";
+            cin >> user;
+
+            switch(user){
+                case '1':
+                    cout << "<SEARCHING BY KEYWORD>" << endl;
+                    break;
+                
+                case '2':
+                    cout << "<FILTERING LIST>" << endl;
+                    break;
+
+                case '3':
+                    cout << "<EXPANDING ITEM>" << endl;
+                    break;
+
+                case '4':
+                    cout << "\nADD NEW ITEM" << endl;
+                    cout << "Type \"q\" to cancel item adding" << endl;
+                    get_item_detail();
+                    break;
+
+                case '5':
+                    cout << "Exiting Program..." << endl;
+                    return;
+
+                default:
+                    cout << "Invalid input. Please select number from 1-5 only." << endl;
+                    break;
+            }
+        }
+    }
+};
