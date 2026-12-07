@@ -41,9 +41,11 @@ public:
         cin >> row_number;
 
         if(row_number < 0 || row_number >= item_model.item_list.size()){
-            cout << "Error: You have inputted an invalid row number" << endl;
+            cout << "Error: You have inputted an invalid row number     " << endl;
             return;
         }
+
+        cout << "\nItem Row: " << row_number;
         item_view.print_item_detail(item_model.item_list[row_number]);
     }
     
