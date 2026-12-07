@@ -35,6 +35,18 @@ public:
         table_controller.create_table(table_model, table_view);
     }
 
+    void expand_item(){
+        int row_number;
+        cout << "Row of your selected item: ";
+        cin >> row_number;
+
+        if(row_number < 0 || row_number >= item_model.item_list.size()){
+            cout << "Error: You have inputted an invalid row number" << endl;
+            return;
+        }
+        item_view.print_item_detail(item_model.item_list[row_number]);
+    }
+    
     void get_item_detail(){
         Item new_item;
 
@@ -123,7 +135,8 @@ public:
                     break;
 
                 case '3':
-                    cout << "<EXPANDING ITEM>" << endl;
+                    cout << "\nEXPANDING ITEM" << endl;
+                    expand_item();
                     break;
 
                 case '4':
