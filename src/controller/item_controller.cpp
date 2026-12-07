@@ -2,7 +2,6 @@
 #include <string>
 using namespace std;
 
-#include "../model/item_model.cpp"
 #include "../view/item_view.cpp"
 
 class ItemController{
@@ -106,6 +105,7 @@ public:
 
     void run(){
         while(true){
+            table_controller.model.fetch_column_data(item_model);
             item_view.main(table_controller);
 
             // GET USER INPUT

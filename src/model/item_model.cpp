@@ -8,10 +8,9 @@ typedef struct{
 } Item;
 
 class ItemModel{
-private:
+public:
     vector<Item> item_list;
 
-public:
     void add_new_item(Item new_item){
         string name, description, category, place, date, time;
         name = new_item.item_name;
