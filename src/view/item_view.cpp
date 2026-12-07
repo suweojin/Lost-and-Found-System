@@ -23,4 +23,19 @@ public:
         cout << "\tTime Found:\t\t" << item.time_found << endl;
         cout << endl;
     }
+
+    void print_search_result(ItemModel item_model, string search_value, vector<int> lookup_result){
+        if(lookup_result.size() < 1){
+            cout << "\nNothing matched: " << search_value << endl;
+            return;
+        }
+
+        cout << "\nShowing " << lookup_result.size() << " matched result for: " << search_value << endl;
+        for(int i=0; i<lookup_result.size(); i++){
+            int item_index = lookup_result[i];
+            cout << "\t" << item_model.item_list[item_index].item_name << " | Item Number: " << item_index << endl;
+        }
+
+        cout << "\nTo see more of the item\'s detail, use the (3)Expand Item and input your selected item\' Item Number." << endl;
+    }
 };

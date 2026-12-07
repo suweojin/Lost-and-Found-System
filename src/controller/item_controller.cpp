@@ -117,6 +117,15 @@ public:
         item_model.add_new_item(new_item);
     }
 
+    void search_item(){
+        string search_value;
+        cout << "Search: ";
+        getline(cin >> ws, search_value);
+
+        vector<int> lookup_result = item_model.search_keywords(search_value);
+        item_view.print_search_result(item_model, search_value, lookup_result);
+    }
+
     void run(){
         while(true){
             table_controller.model.fetch_column_data(item_model);
@@ -129,11 +138,12 @@ public:
 
             switch(user){
                 case '1':
-                    cout << "<SEARCHING BY KEYWORD>" << endl;
+                    cout << "\nITEM LOOKUP" << endl;
+                    search_item();
                     break;
                 
                 case '2':
-                    cout << "<FILTERING LIST>" << endl;
+                    cout << "\n<FILTERING LIST>" << endl;
                     break;
 
                 case '3':
@@ -148,7 +158,7 @@ public:
                     break;
 
                 case '5':
-                    cout << "Exiting Program..." << endl;
+                    cout << "\nCLOSING PROGRAM..." << endl;
                     return;
 
                 default:
