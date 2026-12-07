@@ -25,12 +25,10 @@ private:
 public:
     ItemView view;
     ItemModel model;
-    Table table;
 
     ItemController(ItemView param1, ItemModel param2){
         view = param1;
         model = param2;
-        table = Table();
     }
 
     void get_item_detail(){
@@ -103,8 +101,7 @@ public:
 
     void run(){
         while(true){
-            model.fetch_column_data(&table);
-            view.main(table);
+            view.main();
 
             // GET USER INPUT
             char user;

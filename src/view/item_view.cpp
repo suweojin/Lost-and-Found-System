@@ -3,9 +3,8 @@ using namespace std;
 
 class ItemView{
 public:
-    void main(Table table){
+    void main(){
         cout << "\nLOST AND FOUND SYSTEM" << endl;
-        table.print_table();
         cout << "Functions List:" << endl;
         cout << "1.Search Keyword\t2.Filter List\t\t3.Expand Item" << endl;
         cout << "4.Add New Item\t\t5.Exit Program" << endl;
