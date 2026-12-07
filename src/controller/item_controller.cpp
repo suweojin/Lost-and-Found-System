@@ -97,7 +97,7 @@ public:
                 return;
             }
         }
-        item_view.print_item_detail(new_item);   // 
+        item_view.print_item_detail(new_item);
 
         // ADD THIS NEW ITEM TO THE ITEM MODEL
         item_model.add_new_item(new_item);
@@ -106,7 +106,7 @@ public:
     void run(){
         while(true){
             table_controller.model.fetch_column_data(item_model);
-            item_view.main(table_controller);
+            item_view.print_main(table_controller);
 
             // GET USER INPUT
             char user;

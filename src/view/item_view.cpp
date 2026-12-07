@@ -5,7 +5,7 @@ using namespace std;
 
 class ItemView{
 public:
-    void main(TableController table_controller){
+    void print_main(TableController table_controller){
         cout << "\nLOST AND FOUND SYSTEM" << endl;
         table_controller.print_table();
         cout << "Functions List:" << endl;
