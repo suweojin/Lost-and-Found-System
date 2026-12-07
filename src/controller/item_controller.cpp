@@ -23,12 +23,17 @@ private:
     }
 
 public:
-    ItemView view;
-    ItemModel model;
+    ItemView item_view;
+    ItemModel item_model;
+
+    TableView table_view;
+    TableModel table_model;
+    TableController table_controller;
 
     ItemController(ItemView param1, ItemModel param2){
-        view = param1;
-        model = param2;
+        item_view = param1;
+        item_model = param2;
+        table_controller.create_table(table_model, table_view);
     }
 
     void get_item_detail(){
@@ -93,15 +98,15 @@ public:
                 return;
             }
         }
-        view.print_item_detail(new_item);   // 
+        item_view.print_item_detail(new_item);   // 
 
         // ADD THIS NEW ITEM TO THE ITEM MODEL
-        model.add_new_item(new_item);
+        item_model.add_new_item(new_item);
     }
 
     void run(){
         while(true){
-            view.main();
+            item_view.main(table_controller);
 
             // GET USER INPUT
             char user;
