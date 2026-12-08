@@ -20,15 +20,6 @@ public:
         }
     }
 
-    void print_main(TableController table_controller){
-        cout << "\nLOST AND FOUND SYSTEM" << endl;
-        table_controller.print_table();
-        cout << "Functions List:" << endl;
-        cout << "1.Search Item\t\t2.Filter Items\t\t3.Item Details" << endl;
-        cout << "4.Add Item\t\t5.Delete Item\t\t6.Update Item" << endl;
-        cout << "7.Close Program" << endl;
-    }
-
     void print_item_detail(Item item){
         cout << "\nITEM DETAIL:" << endl;
 
@@ -60,5 +51,38 @@ public:
         }
 
         cout << "\nTo see more of the item\'s detail, use the (3)Expand Item and input your selected item\' Item Number." << endl;
+    }
+
+    // FUNCTION VIEWS
+    void print_main(TableController table_controller){
+        cout << "\nLOST AND FOUND SYSTEM" << endl;
+        table_controller.print_table();
+        cout << "Functions List:" << endl;
+        cout << "1.Search Item\t\t2.Filter Items\t\t3.Item Details" << endl;
+        cout << "4.Add Item\t\t5.Delete Item\t\t6.Update Item" << endl;
+        cout << "7.Close Program" << endl;
+    }
+
+    int print_update_item(TableController table_controller, vector<Item> item_list){
+        bool cancelFlag = false;
+        while(!cancelFlag){
+            cout << "\nUPDATING ITEM" << endl;
+            table_controller.print_table();
+            cout << "Type \'-1\' to return to Main Menu." << endl;
+
+            int number;
+            cout << "Choose the number of the item that you want to update" << endl;
+            cout << "Item Number: ";
+            cin >> number;
+
+            if(number==-1){
+                cout << "RETURNING TO MENU..." << endl;
+                cancelFlag = true;
+            }
+            else if(number>=0 && number<item_list.size()){
+                return number;
+            }
+        }
+        return -1;
     }
 };

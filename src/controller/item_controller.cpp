@@ -160,6 +160,30 @@ public:
         item_view.print_search_result(item_model, search_value, lookup_result);
     }
 
+    void update_item(){
+        int index = item_view.print_update_item(table_controller, item_model.item_list);
+        if(index!=-1){
+            Item item = item_model.item_list[index];
+            bool endFlag = false;
+            while(!endFlag){
+                item_view.print_item_detail(item);
+                cout << "Choose the number of your selected information to update:" << endl;
+                cout << "1.Status\n2.Name\n3.Description\n4.Category\n5.Place\n6.Date\n7.Time\n8.Done" << endl;
+                item_model.update_item(&item, &endFlag);               
+            }
+            
+            char user;
+            cout << "Do you want to save changes? (Y/n): ";
+            cin >> user;
+            if(user=='Y'||user=='y'){
+                item_model.item_list.erase(item_model.item_list.begin() + index);
+                item_model.item_list.insert(item_model.item_list.begin() + index, item);
+            } else{
+                cout << "Discarding changes..." << endl;
+            }
+        }
+    }
+
     void run(){
         while(true){
             table_controller.model.fetch_column_data(item_model);
@@ -197,7 +221,7 @@ public:
                     break;
 
                 case '6':
-                    cout << "\n<UPDATING ITEM>" << endl;
+                    update_item();
                     break;
 
                 case '7':

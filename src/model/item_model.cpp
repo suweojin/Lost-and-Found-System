@@ -17,6 +17,14 @@ private:
         return s;
     }
 
+    string ask_input(string question){
+        string input;
+        cout << question;
+        getline(cin >> ws, input);
+
+        return input;
+    }
+
 public:
     vector<Item> item_list;
 
@@ -104,6 +112,76 @@ public:
             item_list.erase(item_list.begin() + item_number);
             cout << "Successfully Deleted Item Number: " << item_number << endl;
             cout << endl;
+        }
+    }
+
+    void update_item(Item* item, bool* endFlag){
+        char user;
+        cout << "You: ";
+        cin >> user;
+
+        switch(user){
+            case '1':
+                char claimed;
+                cout << "Is the item already claimed? (Y/n): ";
+                cin >> claimed;
+                if(claimed=='Y'||claimed=='y'){
+                    item->is_claimed = true;
+                } else{
+                    item->is_claimed = false;
+                }
+                break;
+            case '2':
+                item->item_name = ask_input("New value for Item Name: ");
+                break;
+            case '3':
+                item->item_description = ask_input("New value for Item Description: ");
+                break;
+            case '4':
+                item->item_category = ask_input("New value for Item Category: ");
+                break;
+            case '5':
+                item->place_found = ask_input("New value for Item Place Found: ");
+                break;
+            case '6':
+                item->date_found = ask_input("New value for Item Date Found: ");
+                break;
+            case '7':
+                // Provides the user with predefined choices for time
+                cout << "Type the number of your selected time from the following:" << endl;
+                cout << "1.Morning\n2.Noon\n3.Afternoon\n4.Evening" << endl;
+
+                char user;
+                cout << "\nTime when the item was found?" << endl;
+                cout << "You: ";
+                cin >> user;
+
+                switch(user){
+                    case '1':
+                        item->time_found = "Morning";
+                        break;
+                    case '2':
+                        item->time_found = "Noon";
+                        break;
+                    case '3':
+                        item->time_found = "Afternoon";
+                        break;
+                    case '4':
+                        item->time_found = "Evening";
+                        break;
+                    default:
+                        cout << user;
+                        cout << "None matches your input, terminating addition of item." << endl;
+                        *endFlag = true;
+                        break;
+                };
+                break;
+            case '8':
+                *endFlag = true;
+                break;
+            default:
+                cout << "Error: Invalid input, please try again..." << endl;
+                break;
         }
     }
 };
