@@ -10,6 +10,7 @@ using namespace std;
 typedef struct{
     string item_name, item_description, item_category, place_found, date_found, time_found;
     bool is_claimed;
+    string claimer_name, claimer_contact, date_claimed;
 } Item;
 
 class ItemModel{
@@ -170,9 +171,21 @@ public:
                 break;
             }
 
-            case '8':
+            case '8': {
+                string claimer_name = ask_input("What is the claimer\'s name: ");
+                string claimer_contact = ask_input("What is the contact number of the claimer: ");
+                cout << "Date when the item was claimed?" << endl;
+                string claimed_date = input_date();
+                item->claimer_name = claimer_name;
+                item->claimer_contact = claimer_contact;
+                item->date_claimed = claimed_date;
+                break;
+            }
+
+            case '0':
                 *endFlag = true;
                 break;
+
             default:
                 cout << "Error: Invalid input, please try again..." << endl;
                 break;

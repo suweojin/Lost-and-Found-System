@@ -98,6 +98,7 @@ public:
                 return;
             }
         }
+
         new_item.is_claimed = false;
 
         item_view.print_item_detail(new_item);      // PRINT THE ITEM DETAIL SUMMARY
@@ -158,7 +159,7 @@ public:
             while(!endFlag){
                 item_view.print_item_detail(item);
                 cout << "Choose the number of your selected information to update:" << endl;
-                cout << "1.Status\n2.Name\n3.Description\n4.Category\n5.Place\n6.Date\n7.Time\n8.Done" << endl;
+                cout << "1.Status\n2.Name\n3.Description\n4.Category\n5.Place\n6.Date\n7.Time\n8.Claim Item\n0.Done" << endl;
                 item_model.update_item(&item, &endFlag);               
             }
             

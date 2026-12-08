@@ -34,7 +34,10 @@ public:
         cout << "\tItem Category:\t\t" << item.item_category << endl;
         cout << "\tPlace Found:\t\t" << item.place_found << endl;
         cout << "\tDate Found:\t\t" << item.date_found << endl;
-        cout << "\tTime Found:\t\t" << item.time_found << endl;
+        cout << "\tTime Found:\t\t" << item.time_found << endl << endl;
+        cout << "\tClaimer Name:\t\t" << item.claimer_name << endl;
+        cout << "\tClaimer Contact:\t" << item.claimer_contact << endl;
+        cout << "\tDate Claimed:\t\t" << item.date_claimed << endl;
         cout << endl;
     }
 
