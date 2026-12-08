@@ -9,8 +9,9 @@ public:
         cout << "\nLOST AND FOUND SYSTEM" << endl;
         table_controller.print_table();
         cout << "Functions List:" << endl;
-        cout << "1.Search Keyword\t2.Filter List\t\t3.Expand Item" << endl;
-        cout << "4.Add New Item\t\t5.Exit Program" << endl;
+        cout << "1.Search Item\t\t2.Filter Items\t\t3.Item Details" << endl;
+        cout << "4.Add Item\t\t5.Delete Item\t\t6.Update Item" << endl;
+        cout << "7.Close Program" << endl;
     }
 
     void print_item_detail(Item item){

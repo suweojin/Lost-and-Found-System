@@ -158,6 +158,14 @@ public:
                     break;
 
                 case '5':
+                    cout << "\n<DELETING ITEM>" << endl;
+                    break;
+
+                case '6':
+                    cout << "\n<UPDATING ITEM>" << endl;
+                    break;
+
+                case '7':
                     cout << "\nCLOSING PROGRAM..." << endl;
                     return;
 
