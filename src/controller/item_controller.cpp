@@ -111,10 +111,10 @@ public:
                 return;
             }
         }
-        item_view.print_item_detail(new_item);
+        new_item.is_claimed = false;
 
-        // ADD THIS NEW ITEM TO THE ITEM MODEL
-        item_model.add_new_item(new_item);
+        item_view.print_item_detail(new_item);      // PRINT THE ITEM DETAIL SUMMARY
+        item_model.add_new_item(new_item);          // ADD THIS NEW ITEM TO THE ITEM MODEL
     }
 
     void search_item(){

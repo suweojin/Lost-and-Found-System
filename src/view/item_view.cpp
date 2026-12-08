@@ -16,6 +16,13 @@ public:
 
     void print_item_detail(Item item){
         cout << "\nITEM DETAIL:" << endl;
+
+        cout << "\tStatus:\t\t\t";
+        if(item.is_claimed){
+            cout << "Claimed" << endl;
+        } else {
+            cout << "Not Claimed" << endl;
+        }
         cout << "\tItem Name:\t\t" << item.item_name << endl;
         cout << "\tItem Description:\t" << item.item_description << endl;
         cout << "\tItem Category:\t\t" << item.item_category << endl;

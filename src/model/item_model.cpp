@@ -7,6 +7,7 @@ using namespace std;
 
 typedef struct{
     string item_name, item_description, item_category, place_found, date_found, time_found;
+    bool is_claimed;
 } Item;
 
 class ItemModel{
@@ -83,6 +84,7 @@ public:
 
     void add_new_item(Item new_item){
         string name, description, category, place, date, time;
+
         name = new_item.item_name;
         description = new_item.item_description;
         category = new_item.item_category;
@@ -93,7 +95,7 @@ public:
         if(name!="" && description!="" && category!="" &&
         place!="" && date!="" && time!=""){
             item_list.push_back(new_item);
-            cout << "Successfully added a new item!\nNew Count: " << item_list.size() << endl;
+            cout << "Successfully added a new item!\n" << endl;
         }
     }
 };
