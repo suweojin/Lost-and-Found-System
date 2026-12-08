@@ -135,19 +135,19 @@ public:
                 break;
             }
 
-            if(row_number > 0 || row_number >= item_model.item_list.size()){
-                cout << "INPUT: " << row_number << endl;
-                cout << "Error: You have inputted an invalid row number." << endl;
-                cout << "Try Again\n" << endl;
+            if(row_number >= 0 && row_number < item_model.item_list.size()){
+                 bool confirmed = item_view.confirmation_prompt("This will permanently delete the selected item!");
+                if(confirmed){
+                    item_model.delete_item((int)row_number);
+                } else{
+                    cout << "Cancelling deletion of selected item." << endl;
+                }
                 continue;
             }
 
-            bool confirmed = item_view.confirmation_prompt("This will permanently delete the selected item!");
-            if(confirmed){
-                item_model.delete_item((int)row_number);
-            } else{
-                cout << "Cancelling deletion of selected item." << endl;
-            }
+            cout << "INPUT: " << row_number << endl;
+            cout << "Error: You have inputted an invalid row number." << endl;
+            cout << "Try Again\n" << endl;
         }
     }
 
@@ -167,7 +167,7 @@ public:
 
             // GET USER INPUT
             char user;
-            cout << "\nChoose a number (1-5): ";
+            cout << "\nChoose a number (1-7): ";
             cin >> user;
 
             switch(user){
@@ -205,7 +205,7 @@ public:
                     return;
 
                 default:
-                    cout << "Invalid input. Please select number from 1-5 only." << endl;
+                    cout << "Invalid input. Please select number from 1-7 only." << endl;
                     break;
             }
         }
