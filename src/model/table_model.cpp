@@ -20,10 +20,18 @@ public:
     vector<Column> columns;
 
     void add_row(Item item){
-        columns[0].rows.push_back(item.item_name);        // column.name
-        columns[1].rows.push_back(item.item_category);    // column.category
-        columns[2].rows.push_back(item.date_found);        // column.date
-        columns[3].rows.push_back(item.time_found);        // column.time
+        string claim_status;
+        if(item.is_claimed){
+            claim_status = "Claimed";
+        } else{
+            claim_status = "Not Yet Claimed";
+        }
+
+        columns[0].rows.push_back(item.item_name);          // column.name
+        columns[1].rows.push_back(item.item_category);      // column.category
+        columns[2].rows.push_back(item.date_found);         // column.date
+        columns[3].rows.push_back(claim_status);            // column.status
+
         height += 1;
     }
 

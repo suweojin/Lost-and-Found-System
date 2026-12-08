@@ -24,7 +24,7 @@ public:
         item_name.title = "Name";
         item_category.title = "Category";
         item_date_found.title = "Date Found";
-        item_time_found.title = "Time Found";
+        item_time_found.title = "Claim Status";
 
         model.columns.push_back(item_name); 
         model.columns.push_back(item_category); 

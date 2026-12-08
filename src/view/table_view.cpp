@@ -16,6 +16,7 @@ private:
             }
         }
         
+        // PRINTS STRING CHARACTERS ONE BY ONE, FILLS EMPTY SPACES WITH " "
         for(int i=0; i<29; i++){
             if(i<text.size()){
                 cout << text[i];
@@ -48,11 +49,12 @@ public:
                         }
                     }
                     else{
+                        int column_num = x/(model.width/model.columns.size());
                         if(y>2){
-                            print_row(model.columns[x/(model.width/model.columns.size())], ROWS, y);
+                            print_row(model.columns[column_num], ROWS, y);
                         }
                         else{
-                            print_row(model.columns[x/(model.width/model.columns.size())], TITLE, y);
+                            print_row(model.columns[column_num], TITLE, y);
                         }
                         x += 28;
                     }
