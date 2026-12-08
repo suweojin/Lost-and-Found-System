@@ -39,6 +39,7 @@ public:
     }
 
     void print_search_result(ItemModel item_model, string search_value, vector<int> lookup_result){
+        // SEARCH ITEM FUNCTION VIEW
         if(lookup_result.size() < 1){
             cout << "\nNothing matched: " << search_value << endl;
             return;
@@ -58,7 +59,7 @@ public:
         cout << "\nLOST AND FOUND SYSTEM" << endl;
         table_controller.print_table();
         cout << "Functions List:" << endl;
-        cout << "1.Search Item\t\t2.Filter Items\t\t3.Item Details" << endl;
+        cout << "1.Search Item\t\t2.Filter Items\t\t3.Item Informations" << endl;
         cout << "4.Add Item\t\t5.Delete Item\t\t6.Update Item" << endl;
         cout << "7.Close Program" << endl;
     }

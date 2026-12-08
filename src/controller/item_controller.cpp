@@ -35,8 +35,9 @@ public:
         table_controller.create_table(table_model, table_view);
     }
 
-    void expand_item(){
+    void see_item_detail(){
         int row_number;
+        cout << "\nITEM INFORMATION" << endl;
         cout << "Input the item number of your selected item to get all information." << endl;
         cout << "Get item detail of item number: ";
         cin >> row_number;
@@ -49,8 +50,11 @@ public:
         item_view.print_item_detail(item_model.item_list[row_number]);
     }
 
-    void get_item_detail(){
+    void add_item(){
         Item new_item;
+
+        cout << "\nADD NEW ITEM" << endl;
+        cout << "Type \"q\" to cancel item adding" << endl;
 
         bool cancelFlag = false;    
         for(int i=0; i<6; i++){
@@ -69,43 +73,26 @@ public:
                 case 3:
                     ask_input(&new_item.place_found ,"Place where the item was found?", &cancelFlag);
                     break;
-                case 4:
-                    // REVISION RECO: Ask the user in sequence Year->Month->Day, to get more predictable input value
-                    ask_input(&new_item.date_found ,"Date when the item was found?", &cancelFlag);
+
+                case 4: {
+                    // ASK USER TO INPUT DATE IN SEQUENCE (DD -> MM -> YYYY)
+                    cout << "Date when the item was found?" << endl;
+                    string date_found = input_date();
+                    new_item.date_found = date_found;
                     break;
+                }
+
                 case 5:
-                    // Provides the user with predefined choices for time
-                    cout << "Type the number of your selected time from the following:" << endl;
-                    cout << "1.Morning\n2.Noon\n3.Afternoon\n4.Evening" << endl;
-
-                    char user;
-                    cout << "\nTime when the item was found?" << endl;
-                    cout << "You: ";
-                    cin >> user;
-
-                    string* time_found = &new_item.time_found;
-                    switch(user){
-                        case '1':
-                            *time_found = "Morning";
-                            break;
-                        case '2':
-                            *time_found = "Noon";
-                            break;
-                        case '3':
-                            *time_found = "Afternoon";
-                            break;
-                        case '4':
-                            *time_found = "Evening";
-                            break;
-                        default:
-                            cout << user;
-                            cout << "None matches your input, terminating addition of item." << endl;
-                            cancelFlag = true;
-                            break;
-                    };
+                    // ASK USER TO CHOOSE FROM THE PREDEFINED TIME VALUES
+                    cout << "Time when the item was found?" << endl;
+                    string time = input_time();
+                    if(time==""){
+                        cancelFlag = true;
+                    } else{
+                        new_item.time_found = time;
+                    }
                     break;
             }
-            
 
             if(cancelFlag){
                 return;
@@ -121,6 +108,7 @@ public:
         bool cancelFlag = false;
         while(!cancelFlag){
             table_controller.model.fetch_column_data(item_model);
+            cout << "\nDELETING ITEM" << endl;
             table_controller.print_table();
 
             int row_number;
@@ -152,6 +140,8 @@ public:
     }
 
     void search_item(){
+        cout << "\nITEM LOOKUP" << endl;
+
         string search_value;
         cout << "Search: ";
         getline(cin >> ws, search_value);
@@ -173,7 +163,7 @@ public:
             }
             
             char user;
-            cout << "Do you want to save changes? (Y/n): ";
+            cout << "\nDo you want to save changes? (Y/n): ";
             cin >> user;
             if(user=='Y'||user=='y'){
                 item_model.item_list.erase(item_model.item_list.begin() + index);
@@ -196,7 +186,6 @@ public:
 
             switch(user){
                 case '1':
-                    cout << "\nITEM LOOKUP" << endl;
                     search_item();
                     break;
                 
@@ -205,18 +194,14 @@ public:
                     break;
 
                 case '3':
-                    cout << "\nEXPANDING ITEM" << endl;
-                    expand_item();
+                    see_item_detail();
                     break;
 
                 case '4':
-                    cout << "\nADD NEW ITEM" << endl;
-                    cout << "Type \"q\" to cancel item adding" << endl;
-                    get_item_detail();
+                    add_item();
                     break;
 
                 case '5':
-                    cout << "\nDELETING ITEM" << endl;
                     delete_item();
                     break;
 

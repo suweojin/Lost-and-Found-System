@@ -5,6 +5,8 @@
 #include <algorithm>
 using namespace std;
 
+#include "../helper/input_helper.cpp"
+
 typedef struct{
     string item_name, item_description, item_category, place_found, date_found, time_found;
     bool is_claimed;
@@ -131,51 +133,43 @@ public:
                     item->is_claimed = false;
                 }
                 break;
+
             case '2':
                 item->item_name = ask_input("New value for Item Name: ");
                 break;
+
             case '3':
                 item->item_description = ask_input("New value for Item Description: ");
                 break;
+
             case '4':
                 item->item_category = ask_input("New value for Item Category: ");
                 break;
+
             case '5':
                 item->place_found = ask_input("New value for Item Place Found: ");
                 break;
-            case '6':
-                item->date_found = ask_input("New value for Item Date Found: ");
+
+            case '6': {
+                // ASK USER TO INPUT DATE IN SEQUENCE (DD -> MM -> YYYY)
+                cout << "\nDate when the item was found?" << endl;
+                string date_found = input_date();
+                item->date_found = date_found;
                 break;
-            case '7':
+            }
+
+            case '7': {
                 // Provides the user with predefined choices for time
-                cout << "Type the number of your selected time from the following:" << endl;
-                cout << "1.Morning\n2.Noon\n3.Afternoon\n4.Evening" << endl;
-
-                char user;
                 cout << "\nTime when the item was found?" << endl;
-                cout << "You: ";
-                cin >> user;
-
-                switch(user){
-                    case '1':
-                        item->time_found = "Morning";
-                        break;
-                    case '2':
-                        item->time_found = "Noon";
-                        break;
-                    case '3':
-                        item->time_found = "Afternoon";
-                        break;
-                    case '4':
-                        item->time_found = "Evening";
-                        break;
-                    default:
-                        cout << user;
-                        cout << "None matches your input, terminating addition of item." << endl;
-                        *endFlag = true;
-                        break;
-                };
+                string time = input_time();
+                if(time==""){
+                    *endFlag = true;
+                } else{
+                    item->time_found = time;
+                }
                 break;
+            }
+
             case '8':
                 *endFlag = true;
                 break;
