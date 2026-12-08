@@ -206,9 +206,14 @@ public:
                     update_item();
                     break;
 
-                case '6':
-                    cout << "CLOSING PROGRAM..." << endl;
-                    return;
+                case '6': {
+                    bool confirm_exit = item_view.confirmation_prompt("");
+                    if(confirm_exit){
+                        cout << "CLOSING PROGRAM..." << endl;
+                        return;
+                    }
+                    break;
+                }
 
                 default:
                     cout << "Invalid input. Please select number from 1-7 only." << endl;
