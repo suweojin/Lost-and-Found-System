@@ -181,7 +181,7 @@ public:
 
             // GET USER INPUT
             char user;
-            cout << "\nChoose a number (1-7): ";
+            cout << "\nChoose a number (1-6): ";
             cin >> user;
 
             switch(user){
@@ -190,26 +190,22 @@ public:
                     break;
                 
                 case '2':
-                    cout << "\n<FILTERING LIST>" << endl;
-                    break;
-
-                case '3':
                     see_item_detail();
                     break;
 
-                case '4':
+                case '3':
                     add_item();
                     break;
 
-                case '5':
+                case '4':
                     delete_item();
                     break;
 
-                case '6':
+                case '5':
                     update_item();
                     break;
 
-                case '7':
+                case '6':
                     cout << "CLOSING PROGRAM..." << endl;
                     return;
 

@@ -59,9 +59,8 @@ public:
         cout << "\nLOST AND FOUND SYSTEM" << endl;
         table_controller.print_table();
         cout << "Functions List:" << endl;
-        cout << "1.Search Item\t\t2.Filter Items\t\t3.Item Informations" << endl;
-        cout << "4.Add Item\t\t5.Delete Item\t\t6.Update Item" << endl;
-        cout << "7.Close Program" << endl;
+        cout << "1.Search Item\t\t2.Item Informations\t\t3.Add Item" << endl;
+        cout << "4.Delete Item\t\t5.Update Item\t\t\t6.Close Program" << endl;
     }
 
     int print_update_item(TableController table_controller, vector<Item> item_list){
