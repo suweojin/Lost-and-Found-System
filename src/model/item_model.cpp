@@ -98,4 +98,12 @@ public:
             cout << "Successfully added a new item!\n" << endl;
         }
     }
+
+    void delete_item(int item_number){
+        if(item_number >= 0 && item_number < item_list.size()){
+            item_list.erase(item_list.begin() + item_number);
+            cout << "Successfully Deleted Item Number: " << item_number << endl;
+            cout << endl;
+        }
+    }
 };

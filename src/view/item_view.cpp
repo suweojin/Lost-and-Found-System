@@ -5,6 +5,21 @@ using namespace std;
 
 class ItemView{
 public:
+    bool confirmation_prompt(string additionals){
+        cout << additionals << endl;
+
+        char choice;
+        cout << "Do you wish to proceed (Y/n): ";
+        cin >> choice;
+
+        if(choice=='Y' || choice=='y'){
+            return true;
+        }
+        else{
+            return false;
+        }
+    }
+
     void print_main(TableController table_controller){
         cout << "\nLOST AND FOUND SYSTEM" << endl;
         table_controller.print_table();

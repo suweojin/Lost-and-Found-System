@@ -37,7 +37,8 @@ public:
 
     void expand_item(){
         int row_number;
-        cout << "Row of your selected item: ";
+        cout << "Input the item number of your selected item to get all information." << endl;
+        cout << "Get item detail of item number: ";
         cin >> row_number;
 
         if(row_number < 0 || row_number >= item_model.item_list.size()){
@@ -45,10 +46,9 @@ public:
             return;
         }
 
-        cout << "\nItem Row: " << row_number;
         item_view.print_item_detail(item_model.item_list[row_number]);
     }
-    
+
     void get_item_detail(){
         Item new_item;
 
@@ -117,6 +117,40 @@ public:
         item_model.add_new_item(new_item);          // ADD THIS NEW ITEM TO THE ITEM MODEL
     }
 
+    void delete_item(){
+        bool cancelFlag = false;
+        while(!cancelFlag){
+            table_controller.model.fetch_column_data(item_model);
+            table_controller.print_table();
+
+            int row_number;
+            cout << "Input \'-1\' to return to main." << endl;
+            cout << "\nInput the number of your selected item to delete them." << endl;
+            cout << "Delete item with item number: ";
+            cin >> row_number;
+
+            if(row_number==-1){
+                cout << "RETURNING TO MAIN..." << endl;
+                cancelFlag = true;
+                break;
+            }
+
+            if(row_number > 0 || row_number >= item_model.item_list.size()){
+                cout << "INPUT: " << row_number << endl;
+                cout << "Error: You have inputted an invalid row number." << endl;
+                cout << "Try Again\n" << endl;
+                continue;
+            }
+
+            bool confirmed = item_view.confirmation_prompt("This will permanently delete the selected item!");
+            if(confirmed){
+                item_model.delete_item((int)row_number);
+            } else{
+                cout << "Cancelling deletion of selected item." << endl;
+            }
+        }
+    }
+
     void search_item(){
         string search_value;
         cout << "Search: ";
@@ -158,7 +192,8 @@ public:
                     break;
 
                 case '5':
-                    cout << "\n<DELETING ITEM>" << endl;
+                    cout << "\nDELETING ITEM" << endl;
+                    delete_item();
                     break;
 
                 case '6':
@@ -166,7 +201,7 @@ public:
                     break;
 
                 case '7':
-                    cout << "\nCLOSING PROGRAM..." << endl;
+                    cout << "CLOSING PROGRAM..." << endl;
                     return;
 
                 default:
