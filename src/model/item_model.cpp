@@ -6,12 +6,7 @@
 using namespace std;
 
 #include "../helper/input_helper.cpp"
-
-typedef struct{
-    string item_name, item_description, item_category, place_found, date_found, time_found;
-    bool is_claimed;
-    string claimer_name, claimer_contact, date_claimed;
-} Item;
+#include "../../database/item_db.cpp"
 
 class ItemModel{
 private:
@@ -29,7 +24,13 @@ private:
     }
 
 public:
+    ItemDatabase item_db;
     vector<Item> item_list;
+
+    void sync_database(){
+        item_db.create_table();
+        item_list = item_db.fetch_rows();
+    }
 
     vector<string> get_column_rows(int column_number){
         vector<string> column_rows;

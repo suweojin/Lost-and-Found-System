@@ -177,6 +177,7 @@ public:
 
     void run(){
         while(true){
+            item_model.sync_database();
             table_controller.model.fetch_column_data(item_model);
             item_view.print_main(table_controller);
 

@@ -74,7 +74,7 @@ class ItemDatabase{
 
     public:
         ItemDatabase(){
-            filename = "item_db.sqlite3";
+            filename = "../database/item_db.sqlite3";
         }
 
         void create_table(){
@@ -127,8 +127,6 @@ class ItemDatabase{
 
             string query = format("INSERT INTO Items(iname, idescription, icategory, iplace, idate, itime, status, cname, ccontact, cdate) VALUES(\"{}\", \"{}\", \"{}\", \"{}\", \"{}\", \"{}\", {}, \"{}\", \"{}\", \"{}\");",
             iname, idescription, icategory, iplace, idate, itime, status, cname, ccontact, cdate);
-
-            printf("%s", query.c_str());
 
             sqlite3_open(filename.c_str(), &db);
 
