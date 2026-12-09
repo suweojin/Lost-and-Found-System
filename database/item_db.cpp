@@ -141,4 +141,19 @@ class ItemDatabase{
             sqlite3_close(db);
             return 0;
         }
+
+        int delete_item(int item_id){
+            string query = format("DELETE FROM Items WHERE IID={};", item_id);
+
+            sqlite3_open(filename.c_str(), &db);
+
+            char* err_mess;
+            int result = sqlite3_exec(db, query.c_str(), NULL, NULL, &err_mess);
+            if(result != SQLITE_OK){
+                return 1;
+            }
+
+            sqlite3_close(db);
+            return 0;
+        }
 };
