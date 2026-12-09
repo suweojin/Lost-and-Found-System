@@ -156,4 +156,28 @@ class ItemDatabase{
             sqlite3_close(db);
             return 0;
         }
+
+        int update_item(Item item){
+            string iname, idescription, icategory, iplace, idate, itime, cname, ccontact, cdate;
+            int IID, status;
+
+            IID = item.item_id;
+            iname = item.item_name;
+            idescription = item.item_description;
+            icategory = item.item_category;
+            iplace = item.place_found;
+            idate = item.date_found;
+            itime = item.time_found;
+            status = item.is_claimed;
+            cname = item.claimer_name;
+            ccontact = item.claimer_contact;
+            cdate = item.date_claimed;
+
+            string query = format("UPDATE Items SET iname=\"{}\", idescription=\"{}\",icategory=\"{}\",iplace=\"{}\",idate=\"{}\", itime=\"{}\",status={}, cname=\"{}\",ccontact=\"{}\",cdate=\"{}\" WHERE IID={}",
+            iname, idescription, icategory, iplace, idate, itime, status, cname, ccontact, cdate, IID);
+
+            cout << query << endl;
+
+            return 0;
+        }
 };
