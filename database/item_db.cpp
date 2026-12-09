@@ -145,8 +145,7 @@ class ItemDatabase{
 
             sqlite3_open(filename.c_str(), &db);
 
-            char* err_mess;
-            int result = sqlite3_exec(db, query.c_str(), NULL, NULL, &err_mess);
+            int result = sqlite3_exec(db, query.c_str(), NULL, NULL, NULL);
             if(result != SQLITE_OK){
                 return 1;
             }
@@ -174,7 +173,14 @@ class ItemDatabase{
             string query = format("UPDATE Items SET iname=\"{}\", idescription=\"{}\",icategory=\"{}\",iplace=\"{}\",idate=\"{}\", itime=\"{}\",status={}, cname=\"{}\",ccontact=\"{}\",cdate=\"{}\" WHERE IID={}",
             iname, idescription, icategory, iplace, idate, itime, status, cname, ccontact, cdate, IID);
 
-            cout << query << endl;
+            sqlite3_open(filename.c_str(), &db);
+
+            int result = sqlite3_exec(db, query.c_str(), NULL, NULL, NULL);
+            if(result != SQLITE_OK){
+                return 1;
+            }
+
+            sqlite3_close(db);
 
             return 0;
         }

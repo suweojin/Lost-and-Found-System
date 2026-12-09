@@ -108,6 +108,7 @@ public:
     void delete_item(){
         bool cancelFlag = false;
         while(!cancelFlag){
+            item_model.sync_database();
             table_controller.model.fetch_column_data(item_model);
             cout << "\nDELETING ITEM" << endl;
             table_controller.print_table();
@@ -125,7 +126,7 @@ public:
             }
 
             if(row_number >= 0 && row_number < item_model.item_list.size()){
-                 bool confirmed = item_view.confirmation_prompt("This will permanently delete the selected item!");
+                bool confirmed = item_view.confirmation_prompt("This will permanently delete the selected item!");
                 if(confirmed){
                     item_model.delete_item((int)row_number);
                 } else{
@@ -167,8 +168,7 @@ public:
             cout << "\nDo you want to save changes? (Y/n): ";
             cin >> user;
             if(user=='Y'||user=='y'){
-                item_model.item_list.erase(item_model.item_list.begin() + index);
-                item_model.item_list.insert(item_model.item_list.begin() + index, item);
+                item_model.item_db.update_item(item);
             } else{
                 cout << "Discarding changes..." << endl;
             }

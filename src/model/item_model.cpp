@@ -106,14 +106,14 @@ public:
 
         if(name!="" && description!="" && category!="" &&
         place!="" && date!="" && time!=""){
-            item_list.push_back(new_item);
+            item_db.insert_item(new_item);
             cout << "Successfully added a new item!\n" << endl;
         }
     }
 
     void delete_item(int item_number){
         if(item_number >= 0 && item_number < item_list.size()){
-            item_list.erase(item_list.begin() + item_number);
+            item_db.delete_item(item_list[item_number].item_id);
             cout << "Successfully Deleted Item Number: " << item_number << endl;
             cout << endl;
         }
