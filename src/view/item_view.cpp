@@ -41,20 +41,21 @@ public:
         cout << endl;
     }
 
-    void print_search_result(ItemModel item_model, string search_value, vector<int> lookup_result){
+    void print_search_result(ItemModel item_model, string search_value, vector<int> lookup_result, string column_name){
         // SEARCH ITEM FUNCTION VIEW
+        cout << "\nSHOWING DATA FROM COLUMN: " << column_name << endl;
         if(lookup_result.size() < 1){
-            cout << "\nNothing matched: " << search_value << endl;
+            cout << "Nothing matched: " << search_value << endl;
             return;
         }
 
-        cout << "\nShowing " << lookup_result.size() << " matched result for: " << search_value << endl;
+        cout << "Showing " << lookup_result.size() << " matched result for: " << search_value << endl;
         for(int i=0; i<lookup_result.size(); i++){
             int item_index = lookup_result[i];
-            cout << "\t" << item_model.item_list[item_index].item_name << " | Item Number: " << item_index << endl;
+            cout << "\t" << item_index << "." << item_model.item_list[item_index].item_name << endl;
         }
 
-        cout << "\nTo see more of the item\'s detail, use the (3)Expand Item and input your selected item\' Item Number." << endl;
+        cout << "\nTo see more of the item\'s detail, use the (3)Expand Item at the main menu and input your selected item\' Item Number." << endl;
     }
 
     // FUNCTION VIEWS
@@ -63,7 +64,8 @@ public:
         table_controller.print_table();
         cout << "Functions List:" << endl;
         cout << "1.Search Item\t\t2.Item Informations\t\t3.Add Item" << endl;
-        cout << "4.Delete Item\t\t5.Update Item\t\t\t6.Close Program" << endl;
+        cout << "4.Delete Item\t\t5.Update Item\t\t\t6.Show Filtered List" << endl;
+        cout << "7.Close Program" << endl;
     }
 
     int print_update_item(TableController table_controller, vector<Item> item_list){
@@ -87,5 +89,9 @@ public:
             }
         }
         return -1;
+    }
+
+    void print_filtered_list(){
+
     }
 };

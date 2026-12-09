@@ -44,10 +44,20 @@ public:
                     column_rows.push_back(item_list[i].item_category);
                     break;
                 case 2:
-                    column_rows.push_back(item_list[i].date_found);
+                    column_rows.push_back(item_list[i].place_found);
                     break;
                 case 3:
+                    column_rows.push_back(item_list[i].date_found);
+                    break;
+                case 4:
                     column_rows.push_back(item_list[i].time_found);
+                    break;
+                case 5:
+                    if(item_list[i].is_claimed){
+                        column_rows.push_back("Claimed");
+                    } else{
+                        column_rows.push_back("Not Yet Claimed");
+                    }
                     break;
                 default:
                     cout << "Error: Invalid column number" << endl;
@@ -75,6 +85,33 @@ public:
                 }
 
                 index += 1;
+            }
+        }
+
+        if (!filtered_index.empty()) {
+            vector<int> unique;
+            for(int i=0; i<filtered_index.size(); i++){
+                int element = filtered_index[i];
+
+                if (find(unique.begin(), unique.end(), element) == unique.end()) {
+                    unique.push_back(element);
+                }
+            }
+
+            filtered_index = unique;
+        }
+
+        return filtered_index;
+    }
+
+    vector<int> filter_list(string input, int col){
+        vector<int> filtered_index;
+
+        vector<string> data_list = get_column_rows(col);
+
+        for(int i=0; i<data_list.size(); i++){
+            if(input == data_list[i]){
+                filtered_index.push_back(i);
             }
         }
 

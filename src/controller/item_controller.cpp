@@ -149,7 +149,7 @@ public:
         getline(cin >> ws, search_value);
 
         vector<int> lookup_result = item_model.search_keywords(search_value);
-        item_view.print_search_result(item_model, search_value, lookup_result);
+        item_view.print_search_result(item_model, search_value, lookup_result, "Name");
     }
 
     void update_item(){
@@ -175,6 +175,76 @@ public:
         }
     }
 
+    void filter_item(){
+        cout << "\nFILTERED LIST" << endl;
+
+        bool cancelFlag = false;
+        while(!cancelFlag){
+            int col;
+            cout << "Select the column you want to print filtered list:" << endl;
+            cout << "1.Category\n2.Place\n3.Date\n4.Time\n5.Status\n0.Back" << endl;
+            cout << "\nYou: ";
+            cin >> col;
+
+            string column_name;
+            switch(col){
+                case 0:
+                    cancelFlag = true;
+                    return;
+                case 1:
+                    cout << "Filtering: Category" << endl;
+                    column_name = "Category";
+                    break;
+                case 2:
+                    cout << "Filtering: Place" << endl;
+                    column_name = "Place Found";
+                    break;
+                case 3:
+                    cout << "Filtering: Date" << endl;
+                    column_name = "Date Found";
+                    break;
+                case 4:
+                    cout << "Filtering: Time" << endl;
+                    column_name = "Time Found";
+                    break;
+                case 5:
+                    cout << "Filtering: Status" << endl;
+                    column_name = "Status";
+                    break;
+                default:
+                    cout << "Error: Invalid input, try again..." << endl;
+                    continue;
+            }
+
+            vector<string> column_data = item_model.get_column_rows(col);
+            if (!column_data.empty()) {
+                // REMOVES ANY DUPLICATED DATA
+                vector<string> unique;
+                for (const string& f : column_data) {
+                    if (find(unique.begin(), unique.end(), f) == unique.end()) {
+                        unique.push_back(f);
+                    }
+                }
+                column_data = unique;
+            }
+
+            cout << "Select the filter value from below:" << endl;
+            for(int i=0; i<column_data.size(); i++){
+                cout << i << "." << column_data[i] << endl;
+            }
+            int index;
+            cout << "You: ";
+            cin >> index;
+
+            if(index>=0 && index<column_data.size()){
+                string search_value = column_data[index];
+
+                vector<int> lookup_result = item_model.filter_list(search_value, col);
+                item_view.print_search_result(item_model, search_value, lookup_result, column_name);
+            }
+        }
+    }
+
     void run(){
         while(true){
             item_model.sync_database();
@@ -183,7 +253,7 @@ public:
 
             // GET USER INPUT
             char user;
-            cout << "\nChoose a number (1-6): ";
+            cout << "\nChoose a number (1-7): ";
             cin >> user;
 
             switch(user){
@@ -207,7 +277,11 @@ public:
                     update_item();
                     break;
 
-                case '6': {
+                case '6':
+                    filter_item();
+                    break;
+
+                case '7': {
                     bool confirm_exit = item_view.confirmation_prompt("");
                     if(confirm_exit){
                         cout << "CLOSING PROGRAM..." << endl;
