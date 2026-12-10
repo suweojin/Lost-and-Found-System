@@ -44,6 +44,7 @@ public:
 
         if(row_number < 0 || row_number >= item_model.item_list.size()){
             cout << "Error: You have inputted an invalid row number     " << endl;
+            cin.clear();
             return;
         }
 
@@ -124,20 +125,21 @@ public:
                 cancelFlag = true;
                 break;
             }
-
-            if(row_number >= 0 && row_number < item_model.item_list.size()){
-                bool confirmed = item_view.confirmation_prompt("This will permanently delete the selected item!");
-                if(confirmed){
-                    item_model.delete_item((int)row_number);
-                } else{
-                    cout << "Cancelling deletion of selected item." << endl;
-                }
+            else if(row_number<0 || row_number >= item_model.item_list.size() || cin.fail()){
+                cout << "INPUT: " << row_number << endl;
+                cout << "Error: You have inputted an invalid row number." << endl;
+                cout << "Try Again\n" << endl;
+                cin.clear();
+                std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
                 continue;
             }
 
-            cout << "INPUT: " << row_number << endl;
-            cout << "Error: You have inputted an invalid row number." << endl;
-            cout << "Try Again\n" << endl;
+            bool confirmed = item_view.confirmation_prompt("This will permanently delete the selected item!");
+            if(confirmed){
+                item_model.delete_item((int)row_number);
+            } else{
+                cout << "Cancelling deletion of selected item." << endl;
+            }
         }
     }
 
@@ -252,36 +254,43 @@ public:
             item_view.print_main(table_controller);
 
             // GET USER INPUT
-            char user;
+            int user;
             cout << "\nChoose a number (1-7): ";
             cin >> user;
 
+            if(user<=0 || user>7 || cin.fail()){
+                cout << "Invalid input. Please select number from 1-7 only." << endl;
+                cin.clear();
+                std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+                continue;
+
+            }
             switch(user){
-                case '1':
+                case 1:
                     search_item();
                     break;
                 
-                case '2':
+                case 2:
                     see_item_detail();
                     break;
 
-                case '3':
+                case 3:
                     add_item();
                     break;
 
-                case '4':
+                case 4:
                     delete_item();
                     break;
 
-                case '5':
+                case 5:
                     update_item();
                     break;
 
-                case '6':
+                case 6:
                     filter_item();
                     break;
 
-                case '7': {
+                case 7: {
                     bool confirm_exit = item_view.confirmation_prompt("");
                     if(confirm_exit){
                         cout << "CLOSING PROGRAM..." << endl;
@@ -289,10 +298,6 @@ public:
                     }
                     break;
                 }
-
-                default:
-                    cout << "Invalid input. Please select number from 1-7 only." << endl;
-                    break;
             }
         }
     }

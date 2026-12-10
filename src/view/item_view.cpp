@@ -12,7 +12,12 @@ public:
         cout << "Do you wish to proceed (Y/n): ";
         cin >> choice;
 
-        if(choice=='Y' || choice=='y'){
+        if(cin.fail()){
+            cin.clear();
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+            return false;
+        }
+        else if(choice=='Y' || choice=='y'){
             return true;
         }
         else{
@@ -83,10 +88,15 @@ public:
             if(number==-1){
                 cout << "RETURNING TO MENU..." << endl;
                 cancelFlag = true;
+                break;
             }
-            else if(number>=0 && number<item_list.size()){
-                return number;
+            else if(number<0 || number>=item_list.size() || cin.fail()){
+                cin.clear();
+                std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+                continue;
             }
+
+            return number;
         }
         return -1;
     }
