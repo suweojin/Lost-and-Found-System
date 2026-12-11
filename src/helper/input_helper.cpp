@@ -1,5 +1,7 @@
 #include <iostream>
 #include <string>
+#include <vector>
+#include <ctime>
 using namespace std;
 
 string input_time(){
@@ -30,8 +32,23 @@ string input_time(){
     }
 }
 
+vector<int> fetch_current_date(){
+    time_t timestamp = time(&timestamp);
+    struct tm datetime = *localtime(&timestamp);
+
+    int day = datetime.tm_mday;
+    int month = datetime.tm_mon + 1;
+    int year = datetime.tm_year  + 1900;
+
+    vector<int> current_date = {day,month,year};
+
+    return current_date;
+}
+
 string input_date(){
     unsigned int day, month, year;
+    vector<int> current_date = fetch_current_date();    // return: {day, month, year}
+
     for(int i=0; i<3; i++){
         bool isValid = false;
 
@@ -39,11 +56,13 @@ string input_date(){
         do{
             switch(i){
                 case 0:
-                    cout << "Day (1-31): ";
+                    cout << "Year (Ex: 2026): ";
                     cin >> number;
-                    if(number >= 1 && number <= 31){
+                    if(number/1000!=0 && number<=current_date[2]){
                         isValid = true;
-                        day = number;
+                        year = number;
+                    } else{
+                        cout << "Error: Invalid year input value, try again." << endl;
                     }
                     break;
 
@@ -51,17 +70,27 @@ string input_date(){
                     cout  << "Month (1-12): ";
                     cin >> number;
                     if(number >= 1 && number <= 12){
+                        if(current_date[2] == year && number>current_date[1]){
+                            cout << "Error: Invalid month input value, try again." << endl;
+                            break;
+                        }
+
                         isValid = true;
                         month = number;
                     }
                     break;
 
                 case 2:
-                    cout << "Year (Ex: 2026): ";
+                    cout << "Day (1-31): ";
                     cin >> number;
-                    if(number/1000!=0){
+                    if(number >= 1 && number <= 31){
+                        if(current_date[2] == year && current_date[1] == month && number>current_date[0]){
+                            cout << "Error: Invalid day input value, try again." << endl;
+                            break;
+                        }
+
                         isValid = true;
-                        year = number;
+                        day = number;
                     }
                     break;
             }
