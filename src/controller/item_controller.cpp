@@ -167,6 +167,7 @@ public:
             }
             
             char user;
+            item_view.print_item_detail(item);
             cout << "\nDo you want to save changes? (Y/n): ";
             cin >> user;
             if(user=='Y'||user=='y'){
